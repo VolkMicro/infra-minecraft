@@ -1,0 +1,6 @@
+data/
+world/
+logs/
+backups/
+*.db
+*.tar.gz

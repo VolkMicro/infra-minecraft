@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: mc-fabric-vr
+    environment:
+      EULA: "TRUE"
+      TYPE: "FABRIC"
+      VERSION: "1.19.2"
+      MEMORY: "6G"
+      ONLINE_MODE: "FALSE"
+      ENFORCE_SECURE_PROFILE: "false"
+      # Чтобы клиент VR заходил без проблем
+      USE_AIKAR_FLAGS: "true"
+      ALLOW_FLIGHT: "TRUE"
+    ports:
+      - "25565:25565"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
